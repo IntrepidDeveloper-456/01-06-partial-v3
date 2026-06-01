@@ -1,12 +1,12 @@
 package com.pdmcourse2026.basictemplate.ui.poll
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -23,11 +23,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.pdmcourse2026.basictemplate.ui.components.ErrorState
 import com.pdmcourse2026.basictemplate.ui.components.LoadingState
 
-/**
- * Pantalla de votacion. Muestra los lugares en una cuadricula de dos columnas;
- * tocar una celda envia el voto. Recibe [onSeeRanking] para navegar (no conoce
- * el back stack) y el ViewModel con valor por defecto viewModel().
- */
+// Pantalla de votacion: lista de lugares, tocar uno envia el voto.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PollScreen(
@@ -54,7 +50,7 @@ fun PollScreen(
           .fillMaxWidth()
           .padding(16.dp),
       ) {
-        Text("Ver ranking →")
+        Text("Ver ranking")
       }
     },
   ) { padding ->
@@ -67,14 +63,12 @@ fun PollScreen(
         modifier = Modifier.padding(padding),
       )
 
-      else -> LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
+      else -> LazyColumn(
         modifier = Modifier
           .fillMaxSize()
           .padding(padding),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
       ) {
         items(state.places, key = { it.id }) { place ->
           PlaceCard(

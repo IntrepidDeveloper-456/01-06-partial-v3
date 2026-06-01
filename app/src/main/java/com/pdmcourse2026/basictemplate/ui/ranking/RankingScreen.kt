@@ -83,13 +83,9 @@ fun RankingScreen(
           contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
           verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+          // Lista numerada: posicion, nombre y votos (ya ordenados de mayor a menor).
           itemsIndexed(state.places, key = { _, place -> place.id }) { index, place ->
-            // El primer lugar se muestra como banner; el resto como filas.
-            if (index == 0) {
-              WinnerBanner(place = place)
-            } else {
-              RankRow(position = index + 1, place = place)
-            }
+            RankingRow(position = index + 1, place = place)
           }
         }
       }
